@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 Problem · Data context</title>
+<meta name="claude:search" content="Section 1 of a research poster companion site: the problem. Explains why LLMs write wrong SQL on databases with coded names, missing keys and unwritten rules, with an annotated example table, the two open questions and the three research questions. Text-to-SQL, data context.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Data context study</a><nav aria-label="Sections"><a href="index.html">Home</a><a href="problem.html" aria-current="page"><b>1</b>Problem</a><a href="related-work.html"><b>2</b>Related work</a><a href="methods.html"><b>3</b>Methods</a><a href="results.html"><b>4</b>Results so far</a><a href="next.html"><b>5</b>Where next</a></nav></div></header>
+<main>
+<div class="pagehead"><div class="wrap band"><h1><span class="num">1</span>&nbsp; Problem</h1><p class="lead">Large language models can turn a question into SQL, but on real databases they often get it wrong because the schema does not explain itself.</p></div></div><div class="wrap band">
+<h2 style="margin-top:0">What goes wrong</h2>
+<p>Many people in a company need data, but few of them can write SQL. Text-to-SQL tools try to close this gap: a person asks a question in natural language and a large language model (LLM) writes the query. On public benchmarks modern LLMs do this quite well. On real company databases they often fail.</p>
+<div class="figure">
+<p style="margin:0 0 6px;font-size:22px;font-style:italic">“How many day passes were sold in March?”</p>
+<p class="small" style="margin:0 0 14px">a question in natural language → the LLM writes SQL</p>
+<pre class="mono" style="margin:0 0 10px;font-size:17px;background:var(--bg);padding:14px;overflow-x:auto">SELECT COUNT(*) FROM T07
+WHERE st = 3 AND ...</pre>
+<p style="margin:0;color:var(--red);font-weight:700">The query runs, but returns the wrong number.</p>
+<p class="cap">Illustrative example, not the real schema of the study database.</p>
+</div>
+
+<h2>Why: the schema does not explain itself</h2>
+<p>The model sees the table and column names, but not the knowledge that people inside the company carry in their heads. In this study that missing knowledge is called <strong>data context</strong>.</p>
+<div class="figure">
+<div class="schema">
+<div class="t"><div class="h mono">T07</div><div class="mono">c9 <i>INT</i></div><div class="mono">st <i>TINYINT</i></div><div class="mono">amt <i>VARCHAR</i></div></div>
+<ul>
+<li><b>Table names are codes.</b> <span>T07 says nothing about passes or sales.</span></li>
+<li><b>Foreign keys are missing.</b> <span>c9 points to another table, but the link is not declared.</span></li>
+<li><b>Values are coded.</b> <span>st = 3 means something, but the meaning is not in the database.</span></li>
+<li><b>Numbers are stored as text.</b> <span>amt looks like a number but cannot be summed safely.</span></li>
+</ul></div>
+<p style="margin:14px 0 0;color:var(--red);font-weight:700">… and business rules, such as how revenue is calculated or which records to exclude, are written nowhere.</p>
+<p class="cap">Illustrative example.</p>
+</div>
+<style>.schema{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:start}
+.schema .t div{border:1.5px solid var(--ink);border-top:0;padding:8px 12px;display:flex;justify-content:space-between;background:var(--bg)}
+.schema .t .h{background:var(--ink);color:var(--bg);font-weight:700;border-top:1.5px solid var(--ink)}
+.schema .t i{font-style:normal;color:var(--muted);font-size:14px}
+.schema ul{list-style:none;padding:0;margin:0}.schema li{padding:6px 0 10px;border-bottom:1px solid var(--rule)}
+.schema li b{color:var(--red);display:block}.schema li span{color:var(--muted);font-size:16px}
+@media(max-width:560px){.schema{grid-template-columns:1fr}}</style>
+
+<h2>Context helps, but someone has to write it</h2>
+<p>When this context is written down and given to the model, accuracy goes up a lot. On the BIRD benchmark, short hints written by people raised GPT-4’s execution accuracy from 34.88% to 54.89% (Li et al., 2023). Hand-written context documents gave gains of a similar size with newer models (Rumiantsau and Fokeev, 2026; Ye, 2026). But writing context by hand is slow and expensive, and it goes out of date.</p>
+<p>The idea behind this study comes from coding agents. Before changing code, a coding agent explores the repository: it lists files, reads them and runs searches. Could an agent explore a database in the same way and write down the context an LLM needs? Several recent systems try (Vyas et al., 2026; Jiang et al., 2026). The comparison with coding agents is only the motivation; it is not tested.</p>
+
+<h2>Two questions are still open</h2>
+<div class="cols">
+<div><h3 style="margin-top:0">Which kinds of context help, and when?</h3><p>Existing studies give the model a whole context document and compare it with no document. They do not show which parts of the document cause the improvement, or how this changes when the schema is harder to read.</p></div>
+<div><h3 style="margin-top:0">Is the context an agent discovers correct?</h3><p>Systems that discover context are judged only by the accuracy of the final SQL, or not at all. Nobody checks the discovered facts against the truth. Vyas et al. (2026), for example, leave the evaluation of their profiling agent for future work.</p></div>
+</div>
+
+<h2>Research questions</h2>
+<table><tr><th style="width:5em">RQ</th><th>Question</th></tr>
+<tr><td><b style="color:var(--red)">RQ1</b></td><td>How much does curated context improve the execution accuracy of LLM-generated SQL on hard-to-read databases?</td></tr>
+<tr><td><b style="color:var(--red)">RQ2</b></td><td>Which types of context, and which types of question, explain the improvement?</td></tr>
+<tr><td><b style="color:var(--red)">RQ3</b></td><td>How much of that context can an agent discover by itself from the data?</td></tr></table>
+
+<h2>What this study adds</h2>
+<p>It does not propose a new model or a new agent. It adds a way to <strong>evaluate</strong> context:</p>
+<ol class="steps">
+<li><strong>Kind by kind.</strong>It measures which kinds of context improve SQL generation, and how this changes as the database gets harder to read, using placebo documents of the same length and a database no model can have seen.</li>
+<li><strong>Fact by fact.</strong>It checks the context an agent discovers against a register of 118 known facts: what it finds, what it gets wrong and what it misses, including facts that cannot be found from the data.</li>
+<li><strong>Connected.</strong>It measures how much of the gain from curated context the agent’s context achieves, and which kinds of context make up the difference.</li>
+</ol>
+<h2>References</h2><div class="refs"><p>Jiang, W., Wang, Y., Han, B., Zhou, J.T. and Zhang, C. (2026) ‘SQLAgent: Learning to explore before generating as a data engineer’, <i>arXiv preprint</i> arXiv:2602.01952.</p><p>Li, J. et al. (2023) ‘Can LLM already serve as a database interface? A BIg Bench for large-scale database grounded Text-to-SQLs’, in <i>Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track</i>, pp. 42330–42357.</p><p>Rumiantsau, M. and Fokeev, I. (2026) ‘Semantic layers for reliable LLM-powered data analytics: A paired benchmark of accuracy and hallucination across three frontier models’, <i>arXiv preprint</i> arXiv:2604.25149.</p><p>Vyas, A., Dhanuka, A., Pakazad, S.K. and Ohlsson, H. (2026) ‘Data Intelligence Agents: Interpreting, modeling, and querying enterprise data via autonomous coding agents’, in <i>Proceedings of EMNLP 2026: Industry Track</i>. Budapest: ACL, pp. 2500–2531.</p><p>Ye, Q. (2026) ‘Which part of the context layer does the work? Separating semantic content from retrieval scaffolding in Text-to-SQL agents’, <i>arXiv preprint</i> arXiv:2609.22259.</p></div><div class="pager"><a href="index.html"><span>Previous</span><b>Home</b></a><a href="related-work.html"><span>Next</span><b>2 Related work</b></a></div></div>
+</main>
+<footer><div class="wrap"><span><b>Miguel Ángel Ruz Hernández</b></span><span>Supervisor: Victor Deutsch</span><span>BSc (Hons) Computer Science, Canterbury Christ Church University</span><span>Contact: mr1199@canterbury.ac.uk</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Where next · Data context</title>
+<meta name="claude:search" content="Section 5 of a research poster companion site: where next. Lists four numbered steps to finish the study, the decisions still open, what the dissertation will answer and possible future work, with a contact address. Project plan, next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Data context study</a><nav aria-label="Sections"><a href="index.html">Home</a><a href="problem.html"><b>1</b>Problem</a><a href="related-work.html"><b>2</b>Related work</a><a href="methods.html"><b>3</b>Methods</a><a href="results.html"><b>4</b>Results so far</a><a href="next.html" aria-current="page"><b>5</b>Where next</a></nav></div></header>
+<main>
+<div class="pagehead"><div class="wrap band"><h1><span class="num">5</span>&nbsp; Where next</h1><p class="lead">Four steps lead from the finished test bench to the final results.</p></div></div><div class="wrap band">
+<h2 style="margin-top:0">Four steps to the results</h2>
+<ol class="steps">
+<li><strong>Finish the discovery agent</strong>Complete agent D, and write down the matching rule before any scoring: exact match of table, column and value, or same meaning judged with a written rubric. Fix the budget of calls, tokens and time per run.</li>
+<li><strong>Pilot and contamination probe</strong>Run a small pilot to measure cost and catch problems, test whether models can guess masked column names, and choose the models for the main runs.</li>
+<li><strong>Main runs</strong>Run conditions A, F, P, each category with its placebo, and D on V1–V3, at least three times each. The exploratory lineage and governance arms run last.</li>
+<li><strong>Analysis and write-up</strong>Test H1–H4 against the thresholds fixed in advance, report the recovery ratio R = (D − A) / (F − A) with its interval, and report every result, including those that do not support the hypotheses.</li>
+</ol>
+
+<h2>Decisions still open</h2>
+<table>
+<tr><th>Decision</th><th>When it is settled</th></tr>
+<tr><td>Rule for matching a discovered fact to a register fact</td><td>Before scoring the agent</td></tr>
+<tr><td>Budget of calls, tokens and time per agent run</td><td>After the pilot</td></tr>
+<tr><td>Which LLMs are used</td><td>After the pilot</td></tr>
+<tr><td>Optional hollow condition, like Ye (2026): F with names and keys only</td><td>Before the main runs</td></tr>
+</table>
+
+<h2>What the dissertation will answer</h2>
+<div class="cols">
+<div><h3 style="margin-top:0">If the agent does well</h3><p>An agent that recovers most of the gain of curated context would mean that much of the slow, manual work of writing data context could be automated, with a way to check what the agent got right.</p></div>
+<div><h3 style="margin-top:0">If it falls short</h3><p>The per-category results will show which kinds of context the agent misses, for example business rules and conventions that are written nowhere and cannot be found in the data.</p></div>
+</div>
+
+<h2>Beyond this study</h2>
+<ul>
+<li>Repeat the evaluation on a second domain or a real, anonymised company database.</li>
+<li>Test questions in other languages; the current 112 questions are in English.</li>
+<li>Compare fixed tools with a general coding agent that can write its own code.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Questions or comments about this work are welcome: <strong>mr1199@canterbury.ac.uk</strong></p>
+<h2>References</h2><div class="refs"><p>Ye, Q. (2026) ‘Which part of the context layer does the work? Separating semantic content from retrieval scaffolding in Text-to-SQL agents’, <i>arXiv preprint</i> arXiv:2609.22259.</p></div><div class="pager"><a href="results.html"><span>Previous</span><b>4 Results so far</b></a><a href="index.html"><span>Back to</span><b>Home</b></a></div></div>
+</main>
+<footer><div class="wrap"><span><b>Miguel Ángel Ruz Hernández</b></span><span>Supervisor: Victor Deutsch</span><span>BSc (Hons) Computer Science, Canterbury Christ Church University</span><span>Contact: mr1199@canterbury.ac.uk</span></div></footer>
+</body>
+</html>

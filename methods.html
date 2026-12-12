@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Methods · Data context</title>
+<meta name="claude:search" content="Section 3 of a research poster companion site: methods. Describes a synthetic ski-resort database in three versions, a register of 118 facts, 112 questions, context conditions, a read-only discovery agent, hypotheses and statistics, with step diagrams, bars and tables. Experimental design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Data context study</a><nav aria-label="Sections"><a href="index.html">Home</a><a href="problem.html"><b>1</b>Problem</a><a href="related-work.html"><b>2</b>Related work</a><a href="methods.html" aria-current="page"><b>3</b>Methods</a><a href="results.html"><b>4</b>Results so far</a><a href="next.html"><b>5</b>Where next</a></nav></div></header>
+<main>
+<div class="pagehead"><div class="wrap band"><h1><span class="num">3</span>&nbsp; Methods</h1><p class="lead">A controlled experiment: change only the context and the difficulty of the schema, and keep the questions, model and prompt the same.</p></div></div><div class="wrap band">
+<h2 style="margin-top:0">A controlled experiment</h2>
+<p>One thing changes at a time: the context given to the model, and how hard the schema is to read. Everything else stays the same: the questions, the model, the prompt and its settings. Every question is answered under every condition, so results can be compared question by question (a paired design). The hypotheses and thresholds were written down before any experiment.</p>
+
+<div class="figure">
+<ol class="steps" style="margin:0">
+<li><strong>Synthetic ski-resort database</strong>MySQL, 16 tables, 270,611 rows. Invented, so no LLM can have seen it, and every fact about it is known.</li>
+<li><strong>Three versions of the same data</strong>V1 → V2 → V3, each harder to read (table below).</li>
+<li><strong>Context register: 118 known facts</strong>Eight categories, written and frozen before the questions.</li>
+<li><strong>Context given to the LLM</strong>Schema only (A), curated facts (F), a placebo (P), or the agent’s own map (D).</li>
+<li><strong>LLM writes SQL</strong>112 questions, same prompt and model, at least three runs per condition.</li>
+<li><strong>Scorer</strong>Runs each query and checks whether its result matches the correct answer.</li>
+</ol>
+</div>
+
+<h2>Three versions, graded like ski runs</h2>
+<table>
+<tr><th>Version</th><th>Table and column names</th><th>Foreign keys</th><th>Other changes</th></tr>
+<tr><td><span class="piste" style="background:var(--blue)"></span><b>V1</b></td><td>Descriptive</td><td>Declared</td><td>None</td></tr>
+<tr><td><span class="piste" style="background:var(--red)"></span><b>V2</b></td><td>Opaque table codes, short column codes</td><td>Declared</td><td>Slope length, lift capacity and sale date stored as text</td></tr>
+<tr><td><span class="piste" style="background:var(--black)"></span><b>V3</b></td><td>As V2</td><td>Removed</td><td>Four distractor objects; four extra trap questions</td></tr>
+</table>
+<p class="small">The data are the same in all three. A second copy of the data, generated with a seeded script, checks that the reference SQL is not tuned to one dataset.</p>
+
+<h2>The context register</h2>
+<p>The register lists 118 facts about the database. It was written from the domain specification <em>before</em> the questions and frozen, so the questions could not shape the facts. Each fact is also marked by how easy it should be to discover from the data: high, medium, low, or not discoverable.</p>
+<div class="figure">
+<p style="margin:0 0 10px;font-weight:700">Facts per category</p>
+<div class="bars"><div class="bar"><span>Structure</span><i class="" style="width:100.0%"></i><b>22</b></div><div class="bar"><span>Meaning</span><i class="" style="width:68.2%"></i><b>15</b></div><div class="bar"><span>Code values</span><i class="" style="width:72.7%"></i><b>16</b></div><div class="bar"><span>Business rules</span><i class="" style="width:86.4%"></i><b>19</b></div><div class="bar"><span>Analysis rules</span><i class="" style="width:54.5%"></i><b>12</b></div><div class="bar"><span>Data quality</span><i class="" style="width:40.9%"></i><b>9</b></div><div class="bar"><span>Governance</span><i class="g" style="width:31.8%"></i><b>7</b></div><div class="bar"><span>Lineage</span><i class="g" style="width:81.8%"></i><b>18</b></div></div>
+<p class="cap">Blue: the six core categories used in condition F (93 facts). Grey: exploratory arms, kept apart from the hypotheses.</p>
+</div>
+
+<h2>The questions</h2>
+<p>There are 112 questions. Each is linked to the facts it depends on. <em>Discriminating</em> questions are those where a simple query that ignores the relevant fact gives a different result.</p>
+<div class="figure">
+<div class="stack-bar" role="img" aria-label="112 questions: 72 discriminating, 20 control, 3 clarification, 8 refusal, 9 lineage">
+<i style="flex:72;background:var(--blue)"></i><i style="flex:20;background:var(--ink)"></i><i style="flex:3;background:var(--red)"></i><i style="flex:8;background:var(--muted)"></i><i style="flex:9;background:var(--rule)"></i></div>
+<div class="legend"><span><i style="background:var(--blue)"></i>72 discriminating</span><span><i style="background:var(--ink)"></i>20 control (schema alone is enough)</span><span><i style="background:var(--red)"></i>3 need clarification</span><span><i style="background:var(--muted)"></i>8 should be refused</span><span><i style="background:var(--rule)"></i>9 about lineage</span></div>
+<p class="cap">92 questions have reference SQL. V1 and V2 use 108 questions; V3 adds four trap questions about which table is the source of truth.</p>
+</div>
+<style>.stack-bar{display:flex;height:34px;gap:2px}.stack-bar i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:16px}.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-1px}</style>
+
+<h2>Context conditions</h2>
+<table>
+<tr><th style="width:9em">Condition</th><th>What the model receives besides the question and the schema</th><th>Purpose</th></tr>
+<tr><td><b>A</b></td><td>Nothing else</td><td>Baseline</td></tr>
+<tr><td><b>F</b></td><td>All 93 facts of the six core categories</td><td>Full curated context (H1, H2)</td></tr>
+<tr><td><b>P</b></td><td>A placebo with the same length and structure as F, but no useful content</td><td>Checks the gain comes from content, not length (H3)</td></tr>
+<tr><td><b>One category</b></td><td>The facts of one category, each with a matching placebo</td><td>Which kinds of context help (RQ2)</td></tr>
+<tr><td><b style="color:var(--red)">D</b></td><td>The context map written by the discovery agent</td><td>How much the agent recovers (H4)</td></tr>
+<tr><td class="muted">Exploratory</td><td class="muted">Lineage and governance facts, alone or with F; irrelevant decoy facts</td><td class="muted">No hypotheses; run last, dropped first if time is short</td></tr>
+</table>
+
+<h2>The discovery agent</h2>
+<div class="cols">
+<div><p>The agent gets read-only access to V2 or V3. It never sees the domain specification, the register, the questions or the reference SQL. It is one LLM in a loop with a small set of fixed tools, and explores in stages: first structure, then codes and meanings, then business and quality rules. Every fact it records is stored with the query that supports it.</p>
+<p>Fixed tools, rather than a general coding agent as in DIA (Vyas et al., 2026), are cheaper, easier to log and can be removed one at a time to see their effect.</p></div>
+<div><table><tr><th>Read-only tools</th></tr>
+<tr><td>List tables and columns</td></tr><tr><td>Sample rows</td></tr><tr><td>Profile a column: distinct values, nulls, range</td></tr><tr><td>Test a possible join by value overlap</td></tr><tr><td>Run a read-only query</td></tr></table></div>
+</div>
+<p>Its output is a context map in the same format as the register. The map is scored against the register, with precision (how many of its facts are true) and recall (how many true facts it finds) for each category, and is then given to the same runner as the other conditions.</p>
+
+<h2>Expected results, fixed before any run</h2>
+<table>
+<tr><th style="width:4em"></th><th>Hypothesis</th></tr>
+<tr><td><b style="color:var(--red)">H1</b></td><td>On V3, full curated context (F) improves accuracy over schema only (A) by at least 10 percentage points. About half the gain hints gave GPT-4 on BIRD; with 72 discriminating questions, about seven questions.</td></tr>
+<tr><td><b style="color:var(--red)">H2</b></td><td>The gain of F over A grows as the schema gets harder: V1 &lt; V2 &lt; V3.</td></tr>
+<tr><td><b style="color:var(--red)">H3</b></td><td>The placebo recovers less than 25% of F’s gain.</td></tr>
+<tr><td><b style="color:var(--red)">H4</b></td><td>On V2 and V3, the agent’s context recovers at least 75% of F’s gain, measured by the recovery ratio <b>R = (D − A) / (F − A)</b>. Ambitious on purpose: Gao and Luo (2025) recovered about 37–39%.</td></tr>
+</table>
+
+<h2>Measurement and statistics</h2>
+<div class="cols">
+<div><h3 style="margin-top:0">Metrics</h3><p>The main metric is <strong>relaxed execution accuracy</strong>: the query is run and its result compared with the reference result, as in BIRD, allowing a different column order or harmless extra columns. Strict accuracy is reported alongside. Clarification, refusal and lineage answers are scored separately. Discovery cost is counted in calls, tokens and time.</p></div>
+<div><h3 style="margin-top:0">Statistics</h3><p>Comparisons are paired. The exact McNemar test compares two conditions, with the Holm correction for several tests. 95% confidence intervals come from a paired bootstrap that accounts for questions and repeated runs. With 72 discriminating questions the intervals will be wide, so they are always reported.</p></div>
+</div>
+
+<h2>Validity controls and limits</h2>
+<div class="cols">
+<div><h3 style="margin-top:0">Controls</h3><ul><li>A contamination probe tests whether a model can guess masked column names (Ranaldi et al., 2024).</li><li>The placebo separates the effect of content from the effect of length.</li><li>Read-only database users; every SQL statement is checked before it runs; every run is logged with a configuration hash.</li></ul></div>
+<div><h3 style="margin-top:0">Limits</h3><ul><li>One invented domain may not represent real company databases.</li><li>The same person wrote the register and the questions; the register was frozen first to reduce this bias.</li><li>72 discriminating questions give wide intervals.</li><li>API cost limits the number of runs and models.</li></ul></div>
+</div>
+<h2>References</h2><div class="refs"><p>Gao, Y. and Luo, Z. (2025) ‘Automatic database description generation for Text-to-SQL’, <i>arXiv preprint</i> arXiv:2502.20657.</p><p>Li, J. et al. (2023) ‘Can LLM already serve as a database interface? A BIg Bench for large-scale database grounded Text-to-SQLs’, in <i>Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track</i>, pp. 42330–42357.</p><p>Ranaldi, F. et al. (2024) ‘Investigating the impact of data contamination of large language models in Text-to-SQL translation’, in <i>Findings of the Association for Computational Linguistics: ACL 2024</i>. Bangkok: ACL, pp. 13909–13920.</p><p>Vyas, A., Dhanuka, A., Pakazad, S.K. and Ohlsson, H. (2026) ‘Data Intelligence Agents: Interpreting, modeling, and querying enterprise data via autonomous coding agents’, in <i>Proceedings of EMNLP 2026: Industry Track</i>. Budapest: ACL, pp. 2500–2531.</p></div><div class="pager"><a href="related-work.html"><span>Previous</span><b>2 Related work</b></a><a href="results.html"><span>Next</span><b>4 Results so far</b></a></div></div>
+</main>
+<footer><div class="wrap"><span><b>Miguel Ángel Ruz Hernández</b></span><span>Supervisor: Victor Deutsch</span><span>BSc (Hons) Computer Science, Canterbury Christ Church University</span><span>Contact: mr1199@canterbury.ac.uk</span></div></footer>
+</body>
+</html>

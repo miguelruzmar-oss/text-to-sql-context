@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Related work · Data context</title>
+<meta name="claude:search" content="Section 2 of a research poster companion site: related work. Summarises studies on hand-written context, automatically generated context and agents that explore databases, with a bar chart of BIRD accuracy and a comparison table of six works. Literature review, Text-to-SQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Data context study</a><nav aria-label="Sections"><a href="index.html">Home</a><a href="problem.html"><b>1</b>Problem</a><a href="related-work.html" aria-current="page"><b>2</b>Related work</a><a href="methods.html"><b>3</b>Methods</a><a href="results.html"><b>4</b>Results so far</a><a href="next.html"><b>5</b>Where next</a></nav></div></header>
+<main>
+<div class="pagehead"><div class="wrap band"><h1><span class="num">2</span>&nbsp; Related work</h1><p class="lead">Earlier studies show that context helps a lot. None of them checks whether context found by an agent is actually true.</p></div></div><div class="wrap band">
+<p class="callout">Context clearly helps. <span>But nobody checks discovered context fact by fact against a known ground truth.</span></p>
+
+<h2>How much context helps</h2>
+<div class="figure">
+<p style="margin:0 0 10px;font-weight:700">Execution accuracy on the BIRD test set (Li et al., 2023)</p>
+<div class="bars">
+<div class="bar"><span>GPT-4, no hints</span><i class="g" style="width:34.88%"></i><b>34.9%</b></div>
+<div class="bar"><span>GPT-4 + hints</span><i style="width:54.89%"></i><b>54.9%</b></div>
+<div class="bar"><span>People</span><i class="g" style="width:92.96%"></i><b>93.0%</b></div>
+</div>
+<p class="cap">Bars on a 0–100% scale. The hints are short pieces of evidence written by the annotators for each question.</p>
+</div>
+
+<h2>Context written by hand</h2>
+<p><strong>BIRD</strong> (Li et al., 2023) is the main benchmark for Text-to-SQL on large, realistic databases: 12,751 question–SQL pairs over 95 databases. In 500 errors made by ChatGPT, 41.6% were wrong schema linking and 40.8% a misunderstanding of the database content. Both are problems of context, not of SQL syntax.</p>
+<p><strong>Rumiantsau and Fokeev (2026)</strong> compared the schema alone with the schema plus a 4 KB hand-written context document, on 100 questions and three frontier models. All three improved significantly. Each model was run once per condition.</p>
+<p><strong>Ye (2026)</strong> compared a full data contract with a <em>hollow</em> copy that kept the structure and tools but removed all explanatory text. The text made the big difference: one model went from 13.9% to 55.1% on hard tasks. Ye removes all the text at once, so the study does not show which kinds of text help. This is the closest control to the placebo used here, and it appears as “partly” in the table below.</p>
+
+<h2>Context generated automatically</h2>
+<p><strong>Gao and Luo (2025)</strong> generate table and column descriptions for databases that have none. On BIRD the generated descriptions recovered only about 37–39% of the gain of human-written ones, and the paper never checks whether they are correct.</p>
+<p><strong>DB-Explore</strong> (Ma et al., 2025) turns what it learns into training data for a smaller model, so the knowledge ends up inside the weights and cannot be read or checked.</p>
+<p><strong>DIA</strong> (Vyas et al., 2026) is the closest system to this study. Its Data Interpreter profiles raw data and records column types, keys, join paths and quality problems, much like the context map here. But only the SQL-writing agent is evaluated; benchmarking the interpreter is left for future work.</p>
+<p><strong>SQLAgent</strong> (Jiang et al., 2026) explores each database before any question and stores small units of knowledge. Exploration raised accuracy on Spider 2.0-Snow from 14.26% to 20.10%. The stored knowledge is only checked for being executable SQL, not for being true.</p>
+
+<h2>Agents that explore for each question</h2>
+<p>Systems such as <strong>AutoLink</strong> (Wang et al., 2025) and <strong>ReFoRCE</strong> (Deng et al., 2025) explore the database while answering, and do not keep a reusable document. <strong>GATE</strong> (Lee, Kim and Hwang, 2026) keeps confirmed mappings as memory and tested on a version of LiveSQLBench with the hints removed on purpose, similar in spirit to the V1–V3 versions here. A manual check of 912 memory entries found 5 wrong. Its authors note that conventions written nowhere cannot be discovered this way.</p>
+
+<h2>A lesson from coding agents</h2>
+<p><strong>SWE-Explore</strong> (Zhang et al., 2026) faced the same problem for coding agents: benchmarks said whether the bug was fixed, not whether the agent explored well. It separates exploration from repair and scores exploration against a ground truth. This study takes three ideas from it: separate exploration from the final task, fix the ground truth before the experiments, and measure both coverage and cost. The difference is that here the ground truth is known exactly, because the database was designed for the study.</p>
+
+<h2>Comparison</h2>
+<div class="scroll"><table style="min-width:620px">
+<tr><th>Work</th><th>Agent finds the context</th><th>Found context checked against truth</th><th>Each kind tested, with placebo</th><th>Data the model cannot have seen</th></tr>
+<tr><td>BIRD (Li et al., 2023)</td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot p" aria-label="partly"></span></td></tr><tr><td>Ye (2026)</td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot p" aria-label="partly"></span></td><td><span class="dot n" aria-label="no"></span></td></tr><tr><td>DIA (Vyas et al., 2026)</td><td><span class="dot y" aria-label="yes"></span></td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot n" aria-label="no"></span></td></tr><tr><td>SQLAgent (Jiang et al., 2026)</td><td><span class="dot y" aria-label="yes"></span></td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot n" aria-label="no"></span></td></tr><tr><td>GATE (Lee, Kim and Hwang, 2026)</td><td><span class="dot y" aria-label="yes"></span></td><td><span class="dot p" aria-label="partly"></span></td><td><span class="dot n" aria-label="no"></span></td><td><span class="dot p" aria-label="partly"></span></td></tr><tr class=me><td>This study</td><td><span class="dot y" aria-label="yes"></span></td><td><span class="dot y" aria-label="yes"></span></td><td><span class="dot y" aria-label="yes"></span></td><td><span class="dot y" aria-label="yes"></span></td></tr>
+</table></div>
+<p class="small"><span class="dot y"></span> yes &nbsp; <span class="dot p"></span> partly &nbsp; <span class="dot n"></span> no</p>
+<h2>References</h2><div class="refs"><p>Deng, M., Ramachandran, A., Xu, C., Hu, L., Yao, Z., Datta, A. and Zhang, H. (2025) ‘ReFoRCE: A Text-to-SQL agent with self-refinement, consensus enforcement, and column exploration’, <i>arXiv preprint</i> arXiv:2502.00675.</p><p>Gao, Y. and Luo, Z. (2025) ‘Automatic database description generation for Text-to-SQL’, <i>arXiv preprint</i> arXiv:2502.20657.</p><p>Jiang, W., Wang, Y., Han, B., Zhou, J.T. and Zhang, C. (2026) ‘SQLAgent: Learning to explore before generating as a data engineer’, <i>arXiv preprint</i> arXiv:2602.01952.</p><p>Lee, Y., Kim, J. and Hwang, S. (2026) ‘Bootstrapping semantic layer from execution for Text-to-SQL’, <i>arXiv preprint</i> arXiv:2606.05634.</p><p>Li, J. et al. (2023) ‘Can LLM already serve as a database interface? A BIg Bench for large-scale database grounded Text-to-SQLs’, in <i>Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track</i>, pp. 42330–42357.</p><p>Ma, H. et al. (2025) ‘DB-Explore: Automated database exploration and instruction synthesis for Text-to-SQL’, in <i>Findings of the Association for Computational Linguistics: EMNLP 2025</i>. Suzhou: ACL, pp. 18969–18979.</p><p>Rumiantsau, M. and Fokeev, I. (2026) ‘Semantic layers for reliable LLM-powered data analytics: A paired benchmark of accuracy and hallucination across three frontier models’, <i>arXiv preprint</i> arXiv:2604.25149.</p><p>Vyas, A., Dhanuka, A., Pakazad, S.K. and Ohlsson, H. (2026) ‘Data Intelligence Agents: Interpreting, modeling, and querying enterprise data via autonomous coding agents’, in <i>Proceedings of EMNLP 2026: Industry Track</i>. Budapest: ACL, pp. 2500–2531.</p><p>Wang, Z. et al. (2025) ‘AutoLink: Autonomous schema exploration and expansion for scalable schema linking in Text-to-SQL at scale’, <i>arXiv preprint</i> arXiv:2511.17190.</p><p>Ye, Q. (2026) ‘Which part of the context layer does the work? Separating semantic content from retrieval scaffolding in Text-to-SQL agents’, <i>arXiv preprint</i> arXiv:2609.22259.</p><p>Zhang, S. et al. (2026) ‘SWE-Explore: Benchmarking how coding agents explore repositories’, <i>arXiv preprint</i> arXiv:2606.07297.</p></div><div class="pager"><a href="problem.html"><span>Previous</span><b>1 Problem</b></a><a href="methods.html"><span>Next</span><b>3 Methods</b></a></div></div>
+</main>
+<footer><div class="wrap"><span><b>Miguel Ángel Ruz Hernández</b></span><span>Supervisor: Victor Deutsch</span><span>BSc (Hons) Computer Science, Canterbury Christ Church University</span><span>Contact: mr1199@canterbury.ac.uk</span></div></footer>
+</body>
+</html>

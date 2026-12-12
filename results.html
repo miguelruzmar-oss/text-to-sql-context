@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 Results so far · Data context</title>
+<meta name="claude:search" content="Section 4 of a research poster companion site: results so far. Shows key figures of the finished test bench, a status table of done, in-progress and to-do parts, what the frozen release package contains and which results will be reported later. Project progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Data context study</a><nav aria-label="Sections"><a href="index.html">Home</a><a href="problem.html"><b>1</b>Problem</a><a href="related-work.html"><b>2</b>Related work</a><a href="methods.html"><b>3</b>Methods</a><a href="results.html" aria-current="page"><b>4</b>Results so far</a><a href="next.html"><b>5</b>Where next</a></nav></div></header>
+<main>
+<div class="pagehead"><div class="wrap band"><h1><span class="num">4</span>&nbsp; Results so far</h1><p class="lead">The test bench is built and frozen in release 0.9.1. Real-model runs have not started yet.</p></div></div><div class="wrap band">
+<p class="callout">The test bench is complete and frozen. <span>No model has been run yet, so there are no accuracy results.</span></p>
+<div class="facts"><div><strong>270,611</strong><span>rows, three versions</span></div><div><strong>118</strong><span>facts in the register</span></div><div><strong>112</strong><span>validated questions</span></div><div><strong>99/99</strong><span>end-to-end checks passed with mock models</span></div></div>
+
+<h2>Where the project stands</h2>
+<table>
+<tr><th>Part</th><th style="width:9em">Status</th></tr>
+<tr><td>Database V1–V3 and a second, independently generated data instance</td><td><span class="tag done">Done</span></td></tr>
+<tr><td>Context register (118 facts) and the 112 questions with reference SQL</td><td><span class="tag done">Done</span></td></tr>
+<tr><td>Runner, scorer and statistics scripts</td><td><span class="tag done">Done</span></td></tr>
+<tr><td>Discovery agent D: designed, not finished</td><td><span class="tag">In progress</span></td></tr>
+<tr><td>Pilot, contamination probe and real-model runs</td><td><span class="tag todo">To do</span></td></tr>
+</table>
+
+<h2>What “frozen” means</h2>
+<p>Everything built so far is locked in a release package, version 0.9.1, so nothing can be adjusted after seeing results. The package has a manifest in which 107 files are hashed and the three databases are checksummed. The reference SQL returns the same result on all three versions and on two independent data instances.</p>
+<p>The runner, the scorer and the statistics were tested end to end with mock models that give known answers: all 99 of 99 checks passed. This shows that the pipeline works; it says nothing yet about how real models perform.</p>
+
+<h2>Decisions taken before any real run</h2>
+<div class="cols">
+<div><h3 style="margin-top:0">Relaxed accuracy as main metric</h3><p>The strict metric marked correct answers as wrong for column order, extra columns or rounding. The change was made while building the package, before any real model was run, and both metrics will be reported.</p></div>
+<div><h3 style="margin-top:0">Lineage and governance as exploratory arms</h3><p>Their facts and questions were already written, so they add measurable arms at little cost. They have no hypotheses, are run after the main conditions and are the first part dropped if time is short.</p></div>
+</div>
+
+<h2>What the results will show</h2>
+<p>Once the experiments run, this page will report:</p>
+<ul>
+<li>Execution accuracy of each condition on V1, V2 and V3, with 95% intervals.</li>
+<li>The effect of each context category compared with its placebo.</li>
+<li>Discovery quality: precision and recall of the agent by category, and its cost.</li>
+<li>Accuracy of condition D and the recovery ratio R.</li>
+<li>Clarification, refusal and lineage results, and the types of failure.</li>
+</ul>
+<div class="pager"><a href="methods.html"><span>Previous</span><b>3 Methods</b></a><a href="next.html"><span>Next</span><b>5 Where next</b></a></div></div>
+</main>
+<footer><div class="wrap"><span><b>Miguel Ángel Ruz Hernández</b></span><span>Supervisor: Victor Deutsch</span><span>BSc (Hons) Computer Science, Canterbury Christ Church University</span><span>Contact: mr1199@canterbury.ac.uk</span></div></footer>
+</body>
+</html>

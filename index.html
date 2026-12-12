@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data context study</title>
+<meta name="claude:search" content="Companion website for a student research poster on whether an AI agent can discover the data context an LLM needs to write correct SQL. A home page with a snowy mountain illustration showing three ski runs for three database versions, key figures and links to five sections: problem, related work, methods, results so far and where next. Academic poster site, research project summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Data context study</a><nav aria-label="Sections"><a href="index.html" aria-current="page">Home</a><a href="problem.html"><b>1</b>Problem</a><a href="related-work.html"><b>2</b>Related work</a><a href="methods.html"><b>3</b>Methods</a><a href="results.html"><b>4</b>Results so far</a><a href="next.html"><b>5</b>Where next</a></nav></div></header>
+<main>
+
+<div class="wrap band" style="padding-bottom:20px">
+<h1 style="max-width:22ch">Autonomous Discovery of Data Context</h1>
+<p class="lead">A controlled evaluation of its effect on SQL generation: can an AI agent find, by itself, the knowledge an LLM needs to write correct SQL, and is what it finds actually true?</p>
+<p class="small">Individual study, poster companion · Miguel Ángel Ruz Hernández · Supervisor: Victor Deutsch</p>
+</div>
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a snowy mountain with three ski runs: blue V1, red V2 and black V3" style="display:block;width:100%;height:clamp(300px,46vw,520px)">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<linearGradient id="snowg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--snow)"/><stop offset="1" style="stop-color:var(--snow2)"/></linearGradient></defs>
+<rect width="1200" height="520" fill="url(#sky)"/>
+<path d="M0 330 L150 230 L260 290 L380 190 L520 300 L640 250 L760 310 L900 210 L1040 280 L1200 220 L1200 520 L0 520Z" style="fill:var(--rock2)" opacity=".55"/>
+<path d="M90 520 L520 70 L640 160 L720 120 L1120 520Z" style="fill:var(--rock)"/>
+<path d="M520 70 L640 160 L720 120 L1120 520 L700 520Z" style="fill:var(--ink)" opacity=".12"/>
+<path d="M430 165 L520 70 L640 160 L720 120 L800 205 L740 190 L700 235 L640 200 L590 245 L540 190 L480 215Z" style="fill:var(--snow)"/>
+<path d="M0 520 L0 400 C200 340 360 330 520 300 C700 270 860 300 1200 380 L1200 520Z" style="fill:url(#snowg)"/>
+<path d="M520 300 C700 270 860 300 1200 380 L1200 520 L900 520 C880 430 760 340 520 300Z" style="fill:var(--snow2)" opacity=".5"/>
+<path d="M600 100 C560 180 470 230 380 300 C300 360 230 420 170 520" fill="none" style="stroke:var(--blue)" stroke-width="9" stroke-linecap="round"/>
+<path d="M625 135 C640 220 560 270 600 340 C640 410 560 460 590 520" fill="none" style="stroke:var(--red)" stroke-width="9" stroke-linecap="round"/>
+<path d="M690 140 C760 220 820 250 860 330 C900 410 960 450 1010 520" fill="none" style="stroke:var(--black)" stroke-width="9" stroke-linecap="round"/>
+<g font-family="Carlito,Calibri,sans-serif" font-size="22" font-weight="700">
+<g transform="translate(250 372)"><rect x="-6" y="-26" width="196" height="64" rx="6" style="fill:var(--bg)"/><circle cx="16" cy="-4" r="10" style="fill:var(--blue)"/><text x="34" y="3" style="fill:var(--ink)">V1 · readable</text><text x="4" y="30" font-size="17" font-weight="400" style="fill:var(--muted)">descriptive names</text></g>
+<g transform="translate(620 410)"><rect x="-6" y="-26" width="186" height="64" rx="6" style="fill:var(--bg)"/><circle cx="16" cy="-4" r="10" style="fill:var(--red)"/><text x="34" y="3" style="fill:var(--ink)">V2 · coded</text><text x="4" y="30" font-size="17" font-weight="400" style="fill:var(--muted)">opaque names, text</text></g>
+<g transform="translate(900 300)"><rect x="-6" y="-26" width="200" height="64" rx="6" style="fill:var(--bg)"/><circle cx="16" cy="-4" r="10" style="fill:var(--black)"/><text x="34" y="3" style="fill:var(--ink)">V3 · no keys</text><text x="4" y="30" font-size="17" font-weight="400" style="fill:var(--muted)">plus distractor tables</text></g>
+</g>
+</svg>
+<div class="wrap band">
+<p style="font-size:20px;max-width:62ch">One invented database is shown to the model in three versions, graded like ski runs from easy to hard. The study measures how much written context helps an LLM on each version, which kinds of context matter, and how much of that context an agent can discover on its own, checked fact by fact against a register of 118 known facts.</p>
+<div class="facts" style="margin:28px 0 36px"><div><strong>270,611</strong><span>rows in 16 tables</span></div><div><strong>118</strong><span>known facts in the register</span></div><div><strong>112</strong><span>validated test questions</span></div><div><strong>4</strong><span>hypotheses fixed before any run</span></div></div>
+<h2 style="margin-top:0">The five parts of the poster</h2>
+<div class="homegrid"><a href="problem.html"><b><span>1</span> Problem</b><span>Why an LLM writes wrong SQL on databases that do not explain themselves, and the two questions nobody has answered.</span></a><a href="related-work.html"><b><span>2</span> Related work</b><span>What hand-written context, generated context and exploring agents have shown so far, and the gap they leave.</span></a><a href="methods.html"><b><span>3</span> Methods</b><span>A controlled experiment on an invented ski-resort database, a register of 118 known facts and four context conditions.</span></a><a href="results.html"><b><span>4</span> Results so far</b><span>The test bench is built and frozen. What exists today, what it was checked against, and what is still missing.</span></a><a href="next.html"><b><span>5</span> Where next</b><span>The four steps to the final results, the decisions still open and what the dissertation will report.</span></a></div>
+<style>.homegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));border-top:2px solid var(--ink)}
+.homegrid a{display:block;padding:18px 18px 20px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;min-height:44px}
+.homegrid a:hover b{text-decoration:underline;text-decoration-color:var(--red)}
+.homegrid b{display:block;font-size:24px;margin-bottom:4px}.homegrid b span{color:var(--red)}
+.homegrid a>span{color:var(--muted);font-size:16px;display:block;max-width:44ch}</style>
+<div class="pager"><a href="problem.html"><span>Next</span><b>1 Problem</b></a></div>
+</div>
+</main>
+<footer><div class="wrap"><span><b>Miguel Ángel Ruz Hernández</b></span><span>Supervisor: Victor Deutsch</span><span>BSc (Hons) Computer Science, Canterbury Christ Church University</span><span>Contact: mr1199@canterbury.ac.uk</span></div></footer>
+</body>
+</html>
